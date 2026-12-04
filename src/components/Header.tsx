@@ -9,6 +9,7 @@ import Container from "@/components/ui/Container";
 
 const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/#products", label: "Products" },
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
@@ -23,27 +24,35 @@ export default function Header() {
     if (href === "/") {
       return pathname === "/";
     }
-
+    if (href.startsWith("/#")) {
+      return false;
+    }
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="h-0.5 bg-slate-900" aria-hidden="true" />
-      <Container className="py-4">
+    <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-white/85 backdrop-blur-md">
+      <Container className="py-3.5">
         <div className="flex items-center justify-between gap-4">
-          <Link href="/" className="inline-flex items-center" aria-label="Del IT and Web home">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
+            aria-label="Del IT and Web home"
+          >
             <Image
               src="/images/icononly.png"
-              alt="Del IT and Web icon mark"
+              alt="Del IT and Web"
               width={80}
               height={64}
-              className="h-7 w-auto md:h-8"
+              className="h-7 w-auto"
               priority
             />
+            <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#111827]">
+              Del IT+Web
+            </span>
           </Link>
 
-          <nav className="hidden flex-1 items-center justify-center gap-5 text-sm md:flex">
+          <nav className="hidden flex-1 items-center justify-center gap-6 text-[15px] md:flex" aria-label="Primary navigation">
             {navLinks.map((link) => {
               const active = isActive(link.href);
 
@@ -52,8 +61,8 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   className={[
-                    "rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2",
-                    active ? "font-semibold text-slate-900" : "text-slate-600 hover:text-slate-900",
+                    "rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2",
+                    active ? "font-medium text-[#0F766E]" : "text-[#4B5563] hover:text-[#111827]",
                   ].join(" ")}
                   aria-current={active ? "page" : undefined}
                 >
@@ -76,7 +85,7 @@ export default function Header() {
 
           <button
             type="button"
-            className="inline-flex items-center justify-center rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-900 md:hidden"
+            className="inline-flex items-center justify-center rounded-md border border-[#E5E7EB] bg-white px-3 py-2 text-sm font-medium text-[#111827] transition-colors hover:bg-[#F8FAFC] md:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label="Toggle navigation menu"
@@ -87,7 +96,7 @@ export default function Header() {
         </div>
 
         {menuOpen ? (
-          <div id="mobile-nav" className="mt-4 space-y-2 border-t border-slate-200 pt-4 md:hidden">
+          <div id="mobile-nav" className="mt-4 space-y-1.5 border-t border-[#E5E7EB] pt-4 md:hidden">
             {navLinks.map((link) => {
               const active = isActive(link.href);
 
@@ -96,10 +105,10 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   className={[
-                    "block rounded-md px-2 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2",
+                    "block rounded-md px-3 py-2 text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2",
                     active
-                      ? "bg-slate-100 font-semibold text-slate-900"
-                      : "text-slate-700 hover:bg-slate-50 hover:text-slate-900",
+                      ? "bg-[#F8FAFC] font-medium text-[#0F766E]"
+                      : "text-[#4B5563] hover:bg-[#F8FAFC] hover:text-[#111827]",
                   ].join(" ")}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setMenuOpen(false)}

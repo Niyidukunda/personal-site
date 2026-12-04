@@ -145,77 +145,77 @@ const deliverySteps = [
 export default function ServicesPage() {
   return (
     <div>
-      <Section className="pt-6 md:pt-10">
-        <div className="ds-gap max-w-3xl">
-          <h1 className="ds-h1">Services</h1>
-          <p className="ds-muted md:text-base">
-            Capability depth across strategy, architecture, platform delivery, and operational reliability.
-          </p>
-          <div className="border-t border-slate-200 pt-6">
-            <ServicesNav items={capabilities} />
+      <Section contained={false} className="border-b border-[#E5E7EB] bg-[#F8FAFC] py-14 md:py-20">
+        <Container>
+          <div className="max-w-3xl space-y-5">
+            <p className="ds-eyebrow">Services</p>
+            <h1 className="ds-h1">Practical engineering from strategy to support.</h1>
+            <p className="ds-body">
+              Capability depth across product strategy, systems architecture, cloud delivery, and
+              everyday operational reliability.
+            </p>
+            <div className="border-t border-[#E5E7EB] pt-6">
+              <ServicesNav items={capabilities} />
+            </div>
           </div>
-        </div>
+        </Container>
       </Section>
 
-      <Section className="pt-0">
-        <div className="border-y border-slate-200">
-          {capabilities.map((capability) => (
-            <CapabilitySection
-              key={capability.id}
-              id={capability.id}
-              title={capability.title}
-              lede={capability.lede}
-              covers={capability.covers}
-              outcomes={capability.outcomes}
-              signals={capability.signals}
-            />
-          ))}
-        </div>
-      </Section>
-
-      <Section className="pt-0 md:pt-0">
-        <div className="border border-slate-200 bg-slate-50/40 p-6 md:p-8">
-          <h2 className="ds-h3">How work runs</h2>
-          <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {deliverySteps.map((step) => (
-              <div key={step.title} className="space-y-2">
-                <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-slate-900">
-                  {step.title}
-                </h3>
-                <p className="text-sm leading-6 text-slate-700">{step.description}</p>
-              </div>
+      <Section contained={false} className="border-b border-[#E5E7EB] bg-white py-0 md:py-0">
+        <Container>
+          <div className="divide-y divide-[#E5E7EB]">
+            {capabilities.map((capability) => (
+              <CapabilitySection
+                key={capability.id}
+                id={capability.id}
+                title={capability.title}
+                lede={capability.lede}
+                covers={capability.covers}
+                outcomes={capability.outcomes}
+                signals={capability.signals}
+              />
             ))}
           </div>
-        </div>
+        </Container>
       </Section>
 
-      <Section contained={false} className="bg-slate-900 py-16 md:py-20">
+      <Section contained={false} className="border-b border-[#E5E7EB] bg-[#F8FAFC]">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-50 md:text-4xl">
-              Need capability depth for your next delivery phase?
-            </h2>
-            <p className="mt-4 text-base leading-7 text-slate-200">
-              Engagements are structured to improve decision quality, delivery stability, and operating confidence.
+          <div className="rounded-xl border border-[#E5E7EB] bg-white p-7 md:p-9">
+            <p className="ds-eyebrow">Delivery Rhythm</p>
+            <h2 className="ds-h2 mt-2">How work runs</h2>
+            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {deliverySteps.map((step) => (
+                <div key={step.title} className="border-t border-[#E5E7EB] pt-4 space-y-2">
+                  <h3 className="ds-eyebrow text-[#111827]">{step.title}</h3>
+                  <p className="text-sm leading-6 text-[#4B5563]">{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section contained={false} className="bg-white">
+        <Container>
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="ds-eyebrow">Get In Touch</p>
+            <h2 className="ds-h2 mt-3">Need steady technical execution for your next phase?</h2>
+            <p className="ds-body mt-4">
+              Engagements are structured around clear scope, practical architecture, and clean
+              handover.
             </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Button
                 href="/contact"
-                variant="secondary"
-                className="border-white bg-white text-slate-900 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                variant="primary"
                 analyticsEventName="cta_click"
-                analyticsParams={{ location: "cta_band", label: "primary" }}
+                analyticsParams={{ location: "services_cta", label: "contact" }}
               >
                 Start a conversation
               </Button>
-              <Button
-                href="/work"
-                variant="secondary"
-                className="border-slate-300 bg-transparent text-slate-100 transition-colors hover:bg-slate-800/20 hover:text-white"
-                analyticsEventName="cta_click"
-                analyticsParams={{ location: "cta_band", label: "secondary" }}
-              >
-                Review proof
+              <Button href="/work" variant="secondary">
+                View selected work
               </Button>
             </div>
           </div>

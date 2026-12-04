@@ -19,12 +19,12 @@ export default function Card({
   className = "",
 }: CardProps) {
   const content = (
-    <div className={`rounded-xl border border-slate-200 bg-white p-6 shadow-sm ${className}`.trim()}>
+    <div className={`rounded-xl border border-[#E5E7EB] bg-white p-7 transition-colors ${className}`.trim()}>
       <h3 className="ds-h3">{title}</h3>
       <p className="ds-body mt-3">{description}</p>
       {children}
       {href && ctaLabel ? (
-        <span className="mt-4 inline-flex text-sm font-medium text-slate-900 underline underline-offset-4">
+        <span className="mt-5 inline-flex text-sm font-medium text-[#0F766E] underline underline-offset-4">
           {ctaLabel}
         </span>
       ) : null}
@@ -32,8 +32,20 @@ export default function Card({
   );
 
   if (href) {
+    const isExternal = href.startsWith("http://") || href.startsWith("https://");
+    const linkClass =
+      "block rounded-xl transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2";
+
+    if (isExternal) {
+      return (
+        <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          {content}
+        </a>
+      );
+    }
+
     return (
-      <Link href={href} className="block rounded-xl transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">
+      <Link href={href} className={linkClass}>
         {content}
       </Link>
     );

@@ -1,30 +1,34 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Newsreader, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/ui/BackToTop";
 import GaPageViewTracker from "@/components/analytics/GaPageViewTracker";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://delitweb.com"),
   title: {
-    default: "Del IT+Web | Web platforms, architecture, and infrastructure delivery",
+    default: "Del IT+Web | Practical software, client systems, and IT support",
     template: "%s | Del IT+Web",
   },
   description:
-    "Del IT+Web delivers web platforms, systems architecture, and infrastructure workflows with clear execution for growing teams.",
+    "Del IT+Web builds practical websites, client systems, and learning tools in South Africa — home of delegateiT and DelegateIT Practice.",
   alternates: {
     canonical: "/",
   },
@@ -32,15 +36,15 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://delitweb.com",
     siteName: "Del IT+Web",
-    title: "Del IT+Web | Web platforms, architecture, and infrastructure delivery",
+    title: "Del IT+Web | Practical software, client systems, and IT support",
     description:
-      "Web platforms, systems architecture, and infrastructure delivery built for reliable execution.",
+      "Practical websites, client systems, and learning tools built in South Africa — home of delegateiT and DelegateIT Practice.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Del IT+Web | Web platforms, architecture, and infrastructure delivery",
+    title: "Del IT+Web | Practical software, client systems, and IT support",
     description:
-      "Web platforms, systems architecture, and infrastructure delivery built for reliable execution.",
+      "Practical websites, client systems, and learning tools built in South Africa — home of delegateiT and DelegateIT Practice.",
   },
   icons: {
     icon: "/images/icononly.png",
@@ -58,16 +62,11 @@ export default function RootLayout({
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
 
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-slate-900`}
-      >
-        <div className="min-h-dvh flex flex-col">
+    <html lang="en" className={`${newsreader.variable} ${inter.variable}`}>
+      <body className="bg-white font-sans text-[#4B5563] antialiased selection:bg-[#0F766E]/15 selection:text-[#111827]">
+        <div className="flex min-h-dvh flex-col">
           <Header />
-          <main className="flex-1">
-            
-            {children}
-          </main>
+          <main className="flex-1">{children}</main>
           <Footer />
         </div>
         <BackToTop />
