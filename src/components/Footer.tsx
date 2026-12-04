@@ -10,16 +10,19 @@ export default function Footer() {
           <div className="space-y-4">
             <Link
               href="/"
-              className="inline-flex w-fit items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
+              className="inline-flex w-fit items-center gap-2.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
               aria-label="Del IT and Web home"
             >
               <Image
-                src="/images/FullLogo_Transparent_NoBuffer.png"
+                src="/images/icononly.png"
                 alt="Del IT and Web"
-                width={150}
-                height={47}
-                className="h-10 w-auto"
+                width={80}
+                height={64}
+                className="h-7 w-auto"
               />
+              <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#111827]">
+                Del IT+Web
+              </span>
             </Link>
             <p className="max-w-sm text-sm leading-6 text-[#4B5563]">
               Practical websites, client systems, and exam-practice software built in South Africa.
