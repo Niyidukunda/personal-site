@@ -9,11 +9,9 @@ import Container from "@/components/ui/Container";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/#products", label: "Products" },
-  { href: "/services", label: "Services" },
-  { href: "/work", label: "Work" },
+  { href: "/projects", label: "Projects" },
+  { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
 ] as const;
 
 export default function Header() {
@@ -23,9 +21,6 @@ export default function Header() {
   const isActive = (href: string) => {
     if (href === "/") {
       return pathname === "/";
-    }
-    if (href.startsWith("/#")) {
-      return false;
     }
     return pathname === href || pathname.startsWith(`${href}/`);
   };
@@ -37,11 +32,11 @@ export default function Header() {
           <Link
             href="/"
             className="inline-flex items-center gap-2.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
-            aria-label="Del IT and Web home"
+            aria-label="Del IT+Web home"
           >
             <Image
               src="/images/icononly.png"
-              alt="Del IT and Web"
+              alt="Del IT+Web"
               width={80}
               height={64}
               className="h-7 w-auto"
@@ -52,7 +47,7 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav className="hidden flex-1 items-center justify-center gap-6 text-[15px] md:flex" aria-label="Primary navigation">
+          <nav className="hidden flex-1 items-center justify-center gap-7 text-[15px] md:flex" aria-label="Primary navigation">
             {navLinks.map((link) => {
               const active = isActive(link.href);
 
@@ -77,9 +72,9 @@ export default function Header() {
               href="/contact"
               variant="primary"
               analyticsEventName="cta_click"
-              analyticsParams={{ location: "header", label: "primary" }}
+              analyticsParams={{ location: "header", label: "collaborate" }}
             >
-              Start a conversation
+              Collaborate
             </Button>
           </div>
 
@@ -124,9 +119,9 @@ export default function Header() {
                 variant="primary"
                 className="w-full"
                 analyticsEventName="cta_click"
-                analyticsParams={{ location: "header", label: "primary" }}
+                analyticsParams={{ location: "header", label: "collaborate" }}
               >
-                Start a conversation
+                Collaborate
               </Button>
             </div>
           </div>
