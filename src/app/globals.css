@@ -66,4 +66,54 @@ body {
   .ds-muted {
     @apply text-sm leading-6 text-[#6B7280];
   }
+
+  .ds-prose {
+    @apply text-base leading-[1.75] text-[#4B5563];
+  }
+
+  .ds-prose h2 {
+    font-family: var(--font-serif);
+    @apply mt-10 mb-4 text-[1.625rem] font-light leading-[1.25] tracking-[-0.015em] text-[#111827] md:text-[1.875rem];
+  }
+
+  .ds-prose h3 {
+    font-family: var(--font-serif);
+    @apply mt-8 mb-3 text-[1.25rem] font-normal leading-[1.3] text-[#111827];
+  }
+
+  .ds-prose p {
+    @apply my-5;
+  }
+
+  .ds-prose a {
+    @apply font-medium text-[#0F766E] underline underline-offset-4 hover:text-[#115E59];
+  }
+
+  .ds-prose ul {
+    @apply my-5 list-disc space-y-2 pl-6;
+  }
+
+  .ds-prose ol {
+    @apply my-5 list-decimal space-y-2 pl-6;
+  }
+
+  .ds-prose strong {
+    @apply font-semibold text-[#111827];
+  }
+
+  .ds-prose code {
+    @apply rounded bg-[#F8FAFC] px-1.5 py-0.5 text-[0.9em] text-[#111827] border border-[#E5E7EB];
+  }
+
+  .ds-prose pre {
+    @apply my-6 overflow-x-auto rounded-xl border border-[#E5E7EB] bg-[#111827] p-5 text-sm leading-6 text-[#F8FAFC];
+  }
+
+  .ds-prose pre code {
+    @apply border-0 bg-transparent p-0 text-inherit;
+  }
+
+  .ds-prose blockquote {
+    @apply my-6 border-l-2 border-[#0F766E] pl-5 italic text-[#4B5563];
+  }
 }

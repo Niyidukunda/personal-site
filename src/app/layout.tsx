@@ -24,11 +24,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://delitweb.com"),
   title: {
-    default: "Del IT+Web | Practical software, client systems, and IT support",
+    default: "Del IT+Web | Software studio, engineering notes & open collaborations",
     template: "%s | Del IT+Web",
   },
   description:
-    "Del IT+Web builds practical websites, client systems, and learning tools in South Africa — home of delegateiT and DelegateIT Practice.",
+    "Del IT+Web is a South African software and systems studio building focused products like delegateiT and DelegateIT Practice, publishing engineering notes, and collaborating on new builds.",
   alternates: {
     canonical: "/",
   },
@@ -36,15 +36,15 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://delitweb.com",
     siteName: "Del IT+Web",
-    title: "Del IT+Web | Practical software, client systems, and IT support",
+    title: "Del IT+Web | Software studio, engineering notes & open collaborations",
     description:
-      "Practical websites, client systems, and learning tools built in South Africa — home of delegateiT and DelegateIT Practice.",
+      "Software projects, engineering notes, and focused collaborations from Del IT+Web — home of delegateiT and DelegateIT Practice.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Del IT+Web | Practical software, client systems, and IT support",
+    title: "Del IT+Web | Software studio, engineering notes & open collaborations",
     description:
-      "Practical websites, client systems, and learning tools built in South Africa — home of delegateiT and DelegateIT Practice.",
+      "Software projects, engineering notes, and focused collaborations from Del IT+Web.",
   },
   icons: {
     icon: "/images/icononly.png",

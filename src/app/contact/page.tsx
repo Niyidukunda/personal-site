@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
 import FastLaneForm from "@/components/contact/FastLaneForm";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
+
+export const metadata: Metadata = {
+  title: "Collaborate",
+  description:
+    "Reach out to Del IT+Web for software projects, engineering collaborations, or technical partnerships.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (
@@ -11,11 +19,20 @@ export default function ContactPage() {
       <Section contained={false} className="border-b border-[#E5E7EB] bg-[#F8FAFC] py-14 md:py-20">
         <Container>
           <div className="max-w-3xl space-y-4">
-            <p className="ds-eyebrow">Contact</p>
+            <p className="ds-eyebrow">Collaborate</p>
             <h1 className="ds-h1">Start a conversation</h1>
             <p className="ds-body">
-              Send a quick message below, or add project details if you want a faster, more
-              specific response.
+              Open to software projects, technical collaborations, and product engineering
+              partnerships. For private practice or retail booking systems, visit{" "}
+              <a
+                href="https://delegateit.live"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#0F766E] underline underline-offset-4 hover:text-[#115E59]"
+              >
+                delegateit.live
+              </a>
+              .
             </p>
           </div>
         </Container>
@@ -25,9 +42,9 @@ export default function ContactPage() {
       <Section contained={false} className="border-b border-[#E5E7EB] bg-white">
         <Container>
           <div className="max-w-2xl rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] px-6 py-7 md:px-8 md:py-8">
-            <h2 className="ds-eyebrow">Fast Lane</h2>
+            <h2 className="ds-eyebrow">Quick Note</h2>
             <p className="mt-2.5 text-sm leading-6 text-[#4B5563]">
-              Send a quick note. We reply within one business day.{" "}
+              Send a short note about what you&rsquo;re building. We reply within one business day.{" "}
               <a
                 href="mailto:hello@delitweb.com"
                 className="rounded-sm font-medium text-[#0F766E] underline underline-offset-4 hover:text-[#115E59] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
@@ -44,11 +61,11 @@ export default function ContactPage() {
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2">
                 <div>
                   <h2 className="ds-h3">
-                    Add details{" "}
+                    Add project context{" "}
                     <span className="font-sans text-base font-normal text-[#6B7280]">(optional)</span>
                   </h2>
                   <p className="mt-1 text-sm leading-6 text-[#6B7280]">
-                    Sharing context about your project helps us prepare a more relevant response.
+                    Sharing scope, stack, or timeline helps us prepare a more relevant response.
                   </p>
                 </div>
                 <span
@@ -84,27 +101,17 @@ export default function ContactPage() {
         <Container>
           <div className="mx-auto max-w-2xl text-center">
             <p className="ds-eyebrow">Explore First</p>
-            <h2 className="ds-h2 mt-3">Not ready to reach out yet?</h2>
+            <h2 className="ds-h2 mt-3">Want to see how we build?</h2>
             <p className="ds-body mt-4">
-              Review our products, client case studies, or service capabilities before starting a
-              conversation.
+              Browse our shipped products, system diagrams, and engineering notes before reaching
+              out.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Button
-                href="/work"
-                variant="primary"
-                analyticsEventName="cta_click"
-                analyticsParams={{ location: "cta_band", label: "primary" }}
-              >
-                View selected work
+              <Button href="/projects" variant="primary">
+                Explore projects
               </Button>
-              <Button
-                href="/services"
-                variant="secondary"
-                analyticsEventName="cta_click"
-                analyticsParams={{ location: "cta_band", label: "secondary" }}
-              >
-                Explore services
+              <Button href="/writing" variant="secondary">
+                Read writing
               </Button>
             </div>
           </div>

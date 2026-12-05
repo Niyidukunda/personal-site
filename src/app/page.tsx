@@ -3,98 +3,22 @@ import Link from "next/link";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
-
-const products = [
-  {
-    eyebrow: "Client & Retail Systems",
-    name: "delegateiT",
-    description:
-      "Calm, reliable online booking, digital intake, and automated checkout systems for South African private practices and independent retail brands.",
-    points: [
-      "Online booking and digital patient or client intake",
-      "Automated checkout and order workflows for independent brands",
-      "Built, hosted, and maintained with plain-English support",
-    ],
-    href: "https://delegateit.live",
-    cta: "Visit delegateit.live",
-    variant: "primary" as const,
-  },
-  {
-    eyebrow: "UNISA Exam Simulator",
-    name: "DelegateIT Practice",
-    description:
-      "Timed accounting exam practice for UNISA students, starting with FAC1502 across all 15 study units.",
-    points: [
-      "Authentic journal, ledger, and financial statement tables",
-      "Countdown timer with pause/resume and instant worked solutions",
-      "Payfast card or EFT access for 30 days of full revision",
-    ],
-    href: "https://practice.delegateit.live",
-    cta: "Open DelegateIT Practice",
-    variant: "accent" as const,
-  },
-] as const;
-
-const capabilities = [
-  {
-    title: "Websites & Client Systems",
-    text: "Clear, fast websites, booking flows, and intake tools tailored to how your business actually works.",
-  },
-  {
-    title: "Software & Integrations",
-    text: "Custom web applications, payment workflows, and database-backed tools that replace manual spreadsheets.",
-  },
-  {
-    title: "IT & Cloud Foundations",
-    text: "Reliable hosting, domain and DNS setup, authentication, and ongoing support you can reach when it matters.",
-  },
-] as const;
-
-const selectedWork = [
-  {
-    title: "SME Compliance & Scoring Platform",
-    summary:
-      "Multi-service web platform with role-based access, document intake, and automated scoring.",
-    image: "/images/work/wave-stats3.png",
-    alt: "SME compliance and scoring platform dashboard interface",
-    href: "/work#compliance",
-  },
-  {
-    title: "Design-Led Business Website",
-    summary:
-      "Fast, conversion-ready marketing site built with clean component structure and clear enquiry paths.",
-    image: "/images/work/velvet-room-site.png",
-    alt: "Velvet Room interior design website homepage",
-    href: "/work#website",
-  },
-] as const;
-
-const steps = [
-  {
-    number: "01",
-    title: "Understand the need",
-    text: "We start with your goals, current tools, and constraints, then agree on a clear, realistic scope.",
-  },
-  {
-    number: "02",
-    title: "Build something maintainable",
-    text: "We choose dependable tools, keep the interface calm and understandable, and test every flow in practice.",
-  },
-  {
-    number: "03",
-    title: "Hand over and support",
-    text: "Every delivery includes deployment, documentation, and straightforward support after launch.",
-  },
-] as const;
+import {
+  CloudPipelineDiagram,
+  ComplianceArchitectureDiagram,
+} from "@/components/visuals/ArchitectureDiagrams";
+import { formatArticleDate, getAllArticles } from "@/lib/writing";
 
 export default function HomePage() {
+  const latestArticles = getAllArticles().slice(0, 3);
+
   return (
     <div>
-      {/* Full-bleed photographic hero */}
-      <section className="relative flex min-h-[540px] items-center overflow-hidden bg-[#111827] py-20 md:min-h-[600px] md:py-24">
+      {/* Calm editorial studio hero */}
+      <section className="relative flex min-h-[520px] items-center overflow-hidden bg-[#111827] py-20 md:min-h-[580px] md:py-24">
         <Image
-          src="/images/desk-photo.jpg"
-          alt="Del IT+Web workspace"
+          src="/images/studio-hero.jpg"
+          alt="Minimalist architectural studio workspace in natural daylight"
           fill
           priority
           sizes="100vw"
@@ -102,218 +26,301 @@ export default function HomePage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(17,24,39,0.88)_0%,rgba(17,24,39,0.66)_54%,rgba(17,24,39,0.28)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(17,24,39,0.88)_0%,rgba(17,24,39,0.68)_52%,rgba(17,24,39,0.22)_100%)]"
         />
         <Container className="relative z-10">
           <div className="max-w-2xl space-y-6">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#5EEAD4]">
-              Del IT+Web &middot; South Africa
+              Del IT+Web &middot; Software &amp; Systems Studio
             </p>
             <h1
               className="text-[2.5rem] font-light leading-[1.1] tracking-[-0.02em] text-white md:text-[3.5rem]"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Calm software, client systems, and practical learning tools.
+              Practical software, systems, and open collaborations.
             </h1>
             <p className="max-w-xl text-base leading-[1.7] text-white/85 md:text-lg">
-              We build dependable web platforms, everyday business infrastructure, and focused tools
-              like <strong className="font-medium text-white">delegateiT</strong> and{" "}
-              <strong className="font-medium text-white">DelegateIT Practice</strong>.
+              Del IT+Web is a South African engineering studio building focused products &mdash;
+              including{" "}
+              <a
+                href="https://delegateit.live"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-white underline decoration-[#5EEAD4]/70 underline-offset-4 hover:decoration-[#5EEAD4]"
+              >
+                delegateiT
+              </a>{" "}
+              and{" "}
+              <a
+                href="https://practice.delegateit.live"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-white underline decoration-[#5EEAD4]/70 underline-offset-4 hover:decoration-[#5EEAD4]"
+              >
+                DelegateIT Practice
+              </a>{" "}
+              &mdash; and sharing notes from real builds.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Button
-                href="#products"
+                href="/projects"
                 variant="light"
                 analyticsEventName="cta_click"
-                analyticsParams={{ location: "hero", label: "products" }}
+                analyticsParams={{ location: "hero", label: "projects" }}
               >
-                Explore our products
+                Explore projects
               </Button>
               <Button
                 href="/contact"
                 variant="outline-light"
                 analyticsEventName="cta_click"
-                analyticsParams={{ location: "hero", label: "contact" }}
+                analyticsParams={{ location: "hero", label: "collaborate" }}
               >
-                Start a conversation
+                Start a collaboration
               </Button>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Products Showcase */}
-      <Section
-        contained={false}
-        className="border-b border-[#E5E7EB] bg-[#F8FAFC]"
-      >
-        <Container>
-          <div id="products" className="scroll-mt-24">
-            <div className="max-w-2xl space-y-3">
-              <p className="ds-eyebrow">Our Products</p>
-              <h2 className="ds-h2">Two focused platforms, built and run by Del IT+Web.</h2>
-              <p className="ds-body">
-                Alongside client engineering, we build and operate our own products for South
-                African practices, independent brands, and university students.
-              </p>
-            </div>
-
-            <div className="mt-10 grid gap-8 lg:grid-cols-2">
-              {products.map((product) => (
-                <article
-                  key={product.name}
-                  className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-7 md:p-9"
-                >
-                  <div>
-                    <p className="ds-eyebrow">{product.eyebrow}</p>
-                    <h3 className="ds-h2 mt-2.5">{product.name}</h3>
-                    <p className="ds-body mt-4">{product.description}</p>
-                    <ul className="mt-6 space-y-3 border-t border-[#E5E7EB] pt-6">
-                      {product.points.map((point) => (
-                        <li key={point} className="flex items-start gap-3 text-sm leading-6 text-[#4B5563]">
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]"
-                          />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-8 pt-2">
-                    <Button
-                      href={product.href}
-                      variant={product.variant}
-                      analyticsEventName="product_cta_click"
-                      analyticsParams={{ product: product.name }}
-                    >
-                      {product.cta}
-                    </Button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* What We Do */}
-      <Section contained={false} className="border-b border-[#E5E7EB] bg-white">
-        <Container>
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl space-y-3">
-              <p className="ds-eyebrow">What We Do</p>
-              <h2 className="ds-h2">Practical delivery across web, software, and IT.</h2>
-            </div>
-            <Link
-              href="/services"
-              className="text-sm font-medium text-[#0F766E] underline underline-offset-4 hover:text-[#115E59]"
-            >
-              Explore all services
-            </Link>
-          </div>
-
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {capabilities.map((item) => (
-              <div key={item.title} className="border-t border-[#E5E7EB] pt-6">
-                <h3 className="ds-h3">{item.title}</h3>
-                <p className="ds-body mt-3">{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* Selected Work */}
+      {/* Selected Projects (Visual 2x2 Grid) */}
       <Section contained={false} className="border-b border-[#E5E7EB] bg-[#F8FAFC]">
         <Container>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl space-y-3">
-              <p className="ds-eyebrow">Selected Work</p>
-              <h2 className="ds-h2">Recent client and platform delivery.</h2>
+            <div className="max-w-2xl space-y-2.5">
+              <p className="ds-eyebrow">Selected Projects</p>
+              <h2 className="ds-h2">Products we run and systems we&rsquo;ve shipped.</h2>
             </div>
             <Link
-              href="/work"
+              href="/projects"
               className="text-sm font-medium text-[#0F766E] underline underline-offset-4 hover:text-[#115E59]"
             >
-              View all work
+              View all projects
             </Link>
           </div>
 
           <div className="mt-10 grid gap-8 md:grid-cols-2">
-            {selectedWork.map((item) => (
-              <Link
-                key={item.title}
-                href={item.href}
-                className="group overflow-hidden rounded-xl border border-[#E5E7EB] bg-white transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E5E7EB] bg-[#F8FAFC]">
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
+            {/* 1. delegateiT */}
+            <article className="flex flex-col overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
+              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E5E7EB] bg-[#F8FAFC]">
+                <Image
+                  src="/images/projects/delegateit-live.png"
+                  alt="delegateiT live website"
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="flex flex-1 flex-col justify-between p-7">
+                <div>
+                  <p className="ds-eyebrow">Child Venture &middot; B2B Systems</p>
+                  <h3 className="ds-h3 mt-2">delegateiT</h3>
+                  <p className="ds-body mt-2.5">
+                    Our client-facing B2B arm for South African private practices and independent
+                    retail brands &mdash; online booking, digital intake, and automated checkout.
+                  </p>
                 </div>
-                <div className="p-6">
-                  <h3 className="ds-h3">{item.title}</h3>
-                  <p className="ds-body mt-2.5">{item.summary}</p>
-                  <span className="mt-4 inline-flex text-sm font-medium text-[#0F766E] underline underline-offset-4">
+                <div className="mt-6 flex flex-wrap items-center gap-4">
+                  <a
+                    href="https://delegateit.live"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium text-[#0F766E] underline underline-offset-4 hover:text-[#115E59]"
+                  >
+                    Visit delegateit.live
+                  </a>
+                  <Link
+                    href="/projects#delegateit"
+                    className="text-sm text-[#4B5563] hover:text-[#111827] hover:underline"
+                  >
+                    Project notes
+                  </Link>
+                </div>
+              </div>
+            </article>
+
+            {/* 2. DelegateIT Practice */}
+            <article className="flex flex-col overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
+              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E5E7EB] bg-[#F8FAFC]">
+                <Image
+                  src="/images/projects/delegateit-practice.png"
+                  alt="DelegateIT Practice UNISA Exam Simulator live interface"
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="flex flex-1 flex-col justify-between p-7">
+                <div>
+                  <p className="ds-eyebrow">Product &middot; EdTech</p>
+                  <h3 className="ds-h3 mt-2">DelegateIT Practice</h3>
+                  <p className="ds-body mt-2.5">
+                    Timed UNISA FAC1502 accounting exam simulator with authentic journal and ledger
+                    tables, server-side marking, and instant worked solutions.
+                  </p>
+                </div>
+                <div className="mt-6 flex flex-wrap items-center gap-4">
+                  <a
+                    href="https://practice.delegateit.live"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium text-[#0F766E] underline underline-offset-4 hover:text-[#115E59]"
+                  >
+                    Open simulator
+                  </a>
+                  <Link
+                    href="/projects#delegateit-practice"
+                    className="text-sm text-[#4B5563] hover:text-[#111827] hover:underline"
+                  >
+                    Architecture
+                  </Link>
+                </div>
+              </div>
+            </article>
+
+            {/* 3. SME Compliance & Scoring Platform */}
+            <article className="flex flex-col overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
+              <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#E5E7EB] bg-[#F8FAFC]">
+                <ComplianceArchitectureDiagram />
+              </div>
+              <div className="flex flex-1 flex-col justify-between p-7">
+                <div>
+                  <p className="ds-eyebrow">System Architecture</p>
+                  <h3 className="ds-h3 mt-2">SME Compliance &amp; Scoring Platform</h3>
+                  <p className="ds-body mt-2.5">
+                    Multi-service intake and scoring platform combining Next.js, NestJS, FastAPI,
+                    and Keycloak identity across staged AWS environments.
+                  </p>
+                </div>
+                <div className="mt-6">
+                  <Link
+                    href="/projects#compliance"
+                    className="text-sm font-medium text-[#0F766E] underline underline-offset-4 hover:text-[#115E59]"
+                  >
                     Read case study
-                  </span>
+                  </Link>
                 </div>
+              </div>
+            </article>
+
+            {/* 4. Cloud & CI/CD Foundation */}
+            <article className="flex flex-col overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
+              <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#E5E7EB] bg-[#F8FAFC]">
+                <CloudPipelineDiagram />
+              </div>
+              <div className="flex flex-1 flex-col justify-between p-7">
+                <div>
+                  <p className="ds-eyebrow">Infrastructure</p>
+                  <h3 className="ds-h3 mt-2">Cloud &amp; CI/CD Foundation</h3>
+                  <p className="ds-body mt-2.5">
+                    Repeatable Docker Compose, Nginx, and GitHub Actions deployment workflows built
+                    for predictable staging and zero-surprise rollbacks.
+                  </p>
+                </div>
+                <div className="mt-6">
+                  <Link
+                    href="/projects#cloud"
+                    className="text-sm font-medium text-[#0F766E] underline underline-offset-4 hover:text-[#115E59]"
+                  >
+                    Read case study
+                  </Link>
+                </div>
+              </div>
+            </article>
+          </div>
+        </Container>
+      </Section>
+
+      {/* Latest Writing */}
+      <Section contained={false} className="border-b border-[#E5E7EB] bg-white">
+        <Container>
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl space-y-2.5">
+              <p className="ds-eyebrow">Writing</p>
+              <h2 className="ds-h2">Notes from recent builds.</h2>
+            </div>
+            <Link
+              href="/writing"
+              className="text-sm font-medium text-[#0F766E] underline underline-offset-4 hover:text-[#115E59]"
+            >
+              View all writing
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
+            {latestArticles.map((article) => (
+              <Link
+                key={article.slug}
+                href={`/writing/${article.slug}`}
+                className="group flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-7 transition-colors hover:border-[#0F766E]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#6B7280]">
+                    <span className="font-semibold uppercase tracking-[0.08em] text-[#0F766E]">
+                      {article.category}
+                    </span>
+                    <span>{article.readingTime}</span>
+                  </div>
+                  <h3 className="ds-h3 mt-3 group-hover:text-[#0F766E]">{article.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#4B5563]">{article.summary}</p>
+                </div>
+                <p className="mt-6 text-xs text-[#6B7280]">{formatArticleDate(article.date)}</p>
               </Link>
             ))}
           </div>
         </Container>
       </Section>
 
-      {/* How We Work */}
-      <Section contained={false} className="border-b border-[#E5E7EB] bg-white">
-        <Container>
-          <div className="max-w-2xl space-y-3">
-            <p className="ds-eyebrow">How We Work</p>
-            <h2 className="ds-h2">Clear scope, steady execution, proper handover.</h2>
-          </div>
-
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {steps.map((step) => (
-              <div key={step.number} className="rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-7">
-                <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0F766E]">
-                  {step.number}
-                </span>
-                <h3 className="ds-h3 mt-3">{step.title}</h3>
-                <p className="ds-body mt-3">{step.text}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* Closing CTA */}
+      {/* Child Site Signpost (delegateiT) + Collaborate */}
       <Section contained={false} className="bg-[#F8FAFC]">
         <Container>
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="ds-eyebrow">Get In Touch</p>
-            <h2 className="ds-h2 mt-3">Have a system or website in mind?</h2>
-            <p className="ds-body mt-4">
-              Tell us what you need to build or simplify. We reply within one business day in plain
-              English.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Button
-                href="/contact"
-                variant="primary"
-                analyticsEventName="cta_click"
-                analyticsParams={{ location: "home_cta", label: "contact" }}
-              >
-                Start a conversation
-              </Button>
-              <Button href="mailto:hello@delitweb.com" variant="secondary">
-                hello@delitweb.com
-              </Button>
+          <div className="grid gap-8 lg:grid-cols-2">
+            <div className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-8">
+              <div>
+                <p className="ds-eyebrow">Client &amp; B2B Systems</p>
+                <h2 className="ds-h2 mt-2.5">Looking for a booking or retail system?</h2>
+                <p className="ds-body mt-3">
+                  Our commercial B2B work lives at <strong>delegateiT</strong> &mdash; built for
+                  South African private practices and independent retail brands needing online
+                  booking, digital intake, and automated checkout.
+                </p>
+              </div>
+              <div className="mt-7">
+                <Button href="https://delegateit.live" variant="secondary">
+                  Visit delegateit.live
+                </Button>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-[#111827] p-8 text-white">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#5EEAD4]">
+                  Collaborate
+                </p>
+                <h2
+                  className="mt-2.5 text-[1.875rem] font-light leading-[1.2] tracking-[-0.02em] text-white md:text-[2.25rem]"
+                  style={{ fontFamily: "var(--font-serif)" }}
+                >
+                  Open to software projects and technical partnerships.
+                </h2>
+                <p className="mt-3 text-base leading-[1.7] text-white/80">
+                  If you&rsquo;re building a web platform, learning tool, or automation workflow and
+                  want a thoughtful engineering partner, let&rsquo;s talk.
+                </p>
+              </div>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Button
+                  href="/contact"
+                  variant="light"
+                  analyticsEventName="cta_click"
+                  analyticsParams={{ location: "home_collaborate", label: "contact" }}
+                >
+                  Start a collaboration
+                </Button>
+                <Button href="mailto:hello@delitweb.com" variant="outline-light">
+                  hello@delitweb.com
+                </Button>
+              </div>
             </div>
           </div>
         </Container>
