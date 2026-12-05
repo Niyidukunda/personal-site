@@ -5,6 +5,7 @@ import Container from "@/components/ui/Container";
 import {
   CloudPipelineDiagram,
   ComplianceArchitectureDiagram,
+  GradeLoomArchitectureDiagram,
   LmsArchitectureDiagram,
 } from "@/components/visuals/ArchitectureDiagrams";
 
@@ -43,6 +44,15 @@ const ventures = [
 ] as const;
 
 const engineeringProjects = [
+  {
+    id: "gradeloom",
+    eyebrow: "AI & EdTech · In Development",
+    title: "GradeLoom",
+    summary:
+      "A data-driven AI grading platform where rubrics, topics, and scoring weights live as configurable data — combining multi-format document extraction (PDF, DOCX, PPTX, batch ZIP) with schema-validated scoring and human-in-the-loop educator review.",
+    stack: ["Next.js 16", "Prisma 7", "PostgreSQL", "OpenAI", "Zod", "TypeScript"],
+    diagram: "gradeloom" as const,
+  },
   {
     id: "compliance",
     eyebrow: "System Architecture",
@@ -153,6 +163,11 @@ export default function ProjectsPage() {
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
                   <div className="lg:col-span-6">
                     <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F8FAFC]">
+                      {"diagram" in project && project.diagram === "gradeloom" ? (
+                        <div className="aspect-[16/10] w-full">
+                          <GradeLoomArchitectureDiagram />
+                        </div>
+                      ) : null}
                       {"diagram" in project && project.diagram === "compliance" ? (
                         <div className="aspect-[16/10] w-full">
                           <ComplianceArchitectureDiagram />

@@ -20,6 +20,13 @@ const selectedProjects = [
     external: true,
   },
   {
+    name: "GradeLoom",
+    tag: "AI & EdTech",
+    summary: "Configurable AI-assisted grading platform with multi-format document extraction and educator review.",
+    href: "/projects#gradeloom",
+    external: false,
+  },
+  {
     name: "SME Compliance & Scoring Platform",
     tag: "Architecture",
     summary: "Multi-service intake and scoring platform built with Next.js, NestJS, FastAPI, and Keycloak.",

@@ -275,3 +275,96 @@ export function LmsArchitectureDiagram() {
     </svg>
   );
 }
+
+export function GradeLoomArchitectureDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 400"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="GradeLoom AI-assisted grading pipeline diagram"
+      className="h-full w-full bg-[#F8FAFC]"
+    >
+      <defs>
+        <pattern id="gradeloom-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5E7EB" strokeWidth="0.6" />
+        </pattern>
+      </defs>
+      <rect width="640" height="400" fill="url(#gradeloom-grid)" />
+
+      <text x="36" y="42" fill="#0F766E" fontSize="11" fontWeight="600" letterSpacing="1.4" fontFamily="Inter, system-ui, sans-serif">
+        AI GRADING PIPELINE · DATA-DRIVEN RUBRICS
+      </text>
+
+      {/* Step 1: Ingest */}
+      <rect x="36" y="100" width="156" height="128" rx="10" fill="#FFFFFF" stroke="#E5E7EB" strokeWidth="1.5" />
+      <text x="54" y="128" fill="#0F766E" fontSize="10" fontWeight="600" letterSpacing="1" fontFamily="Inter, system-ui, sans-serif">
+        01 INGEST
+      </text>
+      <text x="54" y="154" fill="#111827" fontSize="15" fontWeight="600" fontFamily="Inter, system-ui, sans-serif">
+        Submissions
+      </text>
+      <text x="54" y="178" fill="#4B5563" fontSize="11.5" fontFamily="Inter, system-ui, sans-serif">
+        PDF, DOCX, PPTX
+      </text>
+      <text x="54" y="196" fill="#4B5563" fontSize="11.5" fontFamily="Inter, system-ui, sans-serif">
+        &amp; batch ZIP upload
+      </text>
+
+      <path d="M192 164 H230" stroke="#0F766E" strokeWidth="1.75" />
+      <polygon points="228,159 238,164 228,169" fill="#0F766E" />
+
+      {/* Step 2: Evaluate */}
+      <rect x="240" y="100" width="160" height="128" rx="10" fill="#FFFFFF" stroke="#0F766E" strokeWidth="1.5" />
+      <text x="258" y="128" fill="#0F766E" fontSize="10" fontWeight="600" letterSpacing="1" fontFamily="Inter, system-ui, sans-serif">
+        02 EVALUATE
+      </text>
+      <text x="258" y="154" fill="#111827" fontSize="15" fontWeight="600" fontFamily="Inter, system-ui, sans-serif">
+        Rubric Engine
+      </text>
+      <text x="258" y="178" fill="#4B5563" fontSize="11.5" fontFamily="Inter, system-ui, sans-serif">
+        OpenAI + Zod schema
+      </text>
+      <text x="258" y="196" fill="#4B5563" fontSize="11.5" fontFamily="Inter, system-ui, sans-serif">
+        clamped rubric scoring
+      </text>
+
+      <path d="M400 164 H438" stroke="#0F766E" strokeWidth="1.75" />
+      <polygon points="436,159 446,164 436,169" fill="#0F766E" />
+
+      {/* Step 3: Review */}
+      <rect x="448" y="100" width="156" height="128" rx="10" fill="#111827" />
+      <text x="466" y="128" fill="#5EEAD4" fontSize="10" fontWeight="600" letterSpacing="1" fontFamily="Inter, system-ui, sans-serif">
+        03 REVIEW
+      </text>
+      <text x="466" y="154" fill="#FFFFFF" fontSize="15" fontWeight="600" fontFamily="Inter, system-ui, sans-serif">
+        Educator Desk
+      </text>
+      <text x="466" y="178" fill="#D1D5DB" fontSize="11.5" fontFamily="Inter, system-ui, sans-serif">
+        Adjust marks, feedback
+      </text>
+      <text x="466" y="196" fill="#D1D5DB" fontSize="11.5" fontFamily="Inter, system-ui, sans-serif">
+        &amp; CSV results export
+      </text>
+
+      {/* Persistence Bar */}
+      <rect x="36" y="256" width="568" height="62" rx="10" fill="#FFFFFF" stroke="#E5E7EB" strokeWidth="1.5" />
+      <text x="54" y="282" fill="#0F766E" fontSize="10" fontWeight="600" letterSpacing="1" fontFamily="Inter, system-ui, sans-serif">
+        DATA LAYER · CONFIGURABLE ASSESSMENTS
+      </text>
+      <text x="54" y="303" fill="#111827" fontSize="13" fontWeight="500" fontFamily="Inter, system-ui, sans-serif">
+        PostgreSQL 17 · Prisma 7 · Rubrics, Required Topics &amp; Audit Trail
+      </text>
+
+      {/* Vertical links to data layer */}
+      <path d="M114 228 V256" stroke="#9CA3AF" strokeWidth="1.25" strokeDasharray="3 3" />
+      <path d="M320 228 V256" stroke="#9CA3AF" strokeWidth="1.25" strokeDasharray="3 3" />
+      <path d="M526 228 V256" stroke="#9CA3AF" strokeWidth="1.25" strokeDasharray="3 3" />
+
+      <text x="36" y="366" fill="#6B7280" fontSize="11" fontFamily="Inter, system-ui, sans-serif">
+        Next.js 16 · Prisma 7 · PostgreSQL · OpenAI SDK · Zod · JWT Auth
+      </text>
+    </svg>
+  );
+}
