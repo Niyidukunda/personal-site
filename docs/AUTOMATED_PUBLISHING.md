@@ -19,9 +19,9 @@ title: "Short dispatch or article title"
 date: "2026-12-06"
 summary: "One or two plain-English sentences for the feed card and SEO description."
 category: "Shipping"
-coverImage: "/images/projects/delegateit-practice.png"
+coverImage: ""
 externalUrl: "https://practice.delegateit.live"
-externalLabel: "practice.delegateit.live — UNISA Exam Simulator"
+externalLabel: "practice.delegateit.live — Online Exam Simulator"
 draft: false
 ---
 

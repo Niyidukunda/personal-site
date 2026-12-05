@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
-import Section from "@/components/ui/Section";
 import WritingFeed from "@/components/writing/WritingFeed";
 import { formatArticleDate, getAllFeedItems } from "@/lib/writing";
 
@@ -22,52 +21,33 @@ export default function WritingPage() {
 
   return (
     <div>
-      <Section contained={false} className="border-b border-[#E5E7EB] bg-white py-12 md:py-16">
+      <section className="border-b border-[#E5E7EB] bg-white py-10 md:py-12">
         <Container>
-          <div className="max-w-3xl space-y-3">
+          <div className="max-w-2xl space-y-2.5">
             <p className="ds-eyebrow">News &amp; Studio Feed</p>
             <h1 className="ds-h1">Writing &amp; dispatches.</h1>
             <p className="ds-body">
-              Short shipping updates alongside longer technical notes from building{" "}
-              <a
-                href="https://delegateit.live"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-[#0F766E] underline underline-offset-4"
-              >
-                delegateiT
-              </a>{" "}
-              and{" "}
-              <a
-                href="https://practice.delegateit.live"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-[#0F766E] underline underline-offset-4"
-              >
-                DelegateIT Practice
-              </a>
-              .
+              Release notes, architecture breakdowns, and studio updates.
             </p>
           </div>
         </Container>
-      </Section>
+      </section>
 
-      <Section contained={false} className="bg-[#F8FAFC] py-10 md:py-14">
+      <section className="bg-[#F8FAFC] py-10 md:py-12">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
             {/* Main Social + Newsfeed Stream */}
             <div className="min-w-0">
               <WritingFeed items={items} formattedDates={formattedDates} />
             </div>
 
             {/* Sticky Studio Sidebar */}
-            <aside className="min-w-0 space-y-6 lg:sticky lg:top-24">
-              <div className="rounded-xl border border-[#E5E7EB] bg-white p-6 space-y-3">
+            <aside className="min-w-0 space-y-5 lg:sticky lg:top-24">
+              <div className="rounded-xl border border-[#E5E7EB] bg-white p-6 space-y-2.5">
                 <p className="ds-eyebrow">Studio Feed</p>
                 <h2 className="ds-h3">Del IT+Web</h2>
                 <p className="text-sm leading-6 text-[#4B5563]">
-                  A calm log of releases, architecture decisions, and experiments. Published directly
-                  from our Git-backed Markdown pipeline.
+                  Engineering notes and product dispatches.
                 </p>
                 <p className="text-xs font-medium text-[#6B7280] pt-1">
                   {items.length} published {items.length === 1 ? "post" : "posts"}
@@ -75,7 +55,7 @@ export default function WritingPage() {
               </div>
 
               <div className="rounded-xl border border-[#E5E7EB] bg-white p-6 space-y-3">
-                <p className="ds-eyebrow">Active Ventures</p>
+                <p className="ds-eyebrow">Platforms</p>
                 <ul className="space-y-2.5 text-sm">
                   <li>
                     <a
@@ -97,17 +77,17 @@ export default function WritingPage() {
                     >
                       DelegateIT Practice &rarr;
                     </a>
-                    <p className="text-xs text-[#6B7280]">UNISA FAC1502 exam simulator</p>
+                    <p className="text-xs text-[#6B7280]">Online exam &amp; assessment simulator</p>
                   </li>
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-[#E5E7EB] bg-white p-6 space-y-4">
+              <div className="rounded-xl border border-[#E5E7EB] bg-white p-6 space-y-3">
                 <p className="ds-eyebrow">Collaborate</p>
                 <p className="text-sm leading-6 text-[#4B5563]">
-                  Working on a software project or technical collaboration?
+                  Open to software builds and technical partnerships.
                 </p>
-                <div className="flex flex-col gap-2.5">
+                <div className="flex flex-col gap-2">
                   <Button href="/contact" variant="primary" className="w-full">
                     Start a conversation
                   </Button>
@@ -122,7 +102,7 @@ export default function WritingPage() {
             </aside>
           </div>
         </Container>
-      </Section>
+      </section>
     </div>
   );
 }

@@ -5,9 +5,9 @@ import Container from "@/components/ui/Container";
 export default function Footer() {
   return (
     <footer className="border-t border-[#E5E7EB] bg-[#F8FAFC]">
-      <Container className="py-14 md:py-16">
-        <div className="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,1fr))]">
-          <div className="space-y-4">
+      <Container className="py-10 md:py-12">
+        <div className="grid gap-8 md:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,1fr))]">
+          <div className="space-y-3">
             <Link
               href="/"
               className="inline-flex w-fit items-center gap-2.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
@@ -25,17 +25,16 @@ export default function Footer() {
               </span>
             </Link>
             <p className="max-w-sm text-sm leading-6 text-[#4B5563]">
-              A South African software and systems studio building practical products, writing
-              about engineering, and collaborating on focused builds.
+              Software, systems, and open collaborations from South Africa.
             </p>
             <p className="text-xs text-[#6B7280]">
               DEL IT AND WEB (Pty) Ltd &middot; Reg. 2024/221522/07
             </p>
           </div>
 
-          <div className="space-y-3">
-            <h2 className="ds-eyebrow">Ventures</h2>
-            <ul className="space-y-2.5 text-sm text-[#4B5563]">
+          <div className="space-y-2.5">
+            <h2 className="ds-eyebrow">Platforms</h2>
+            <ul className="space-y-2 text-sm text-[#4B5563]">
               <li>
                 <a
                   href="https://delegateit.live"
@@ -53,15 +52,15 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-[#0F766E] hover:underline"
                 >
-                  DelegateIT Practice &mdash; UNISA Simulator
+                  DelegateIT Practice &mdash; Exam Simulator
                 </a>
               </li>
             </ul>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             <h2 className="ds-eyebrow">Studio</h2>
-            <ul className="space-y-2.5 text-sm text-[#4B5563]">
+            <ul className="space-y-2 text-sm text-[#4B5563]">
               <li>
                 <Link href="/projects" className="transition-colors hover:text-[#0F766E] hover:underline">
                   Projects
@@ -94,7 +93,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-[#E5E7EB] pt-6 text-xs text-[#6B7280] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-2 border-t border-[#E5E7EB] pt-5 text-xs text-[#6B7280] sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} Del IT+Web. All rights reserved.</p>
           <p>Durban, South Africa</p>
         </div>

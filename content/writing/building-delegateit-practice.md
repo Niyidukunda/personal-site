@@ -1,14 +1,14 @@
 ---
-title: "Building a timed UNISA exam simulator with server-side marking"
+title: "Building a timed exam simulator with server-side marking"
 date: "2026-12-04"
-summary: "How we built DelegateIT Practice for FAC1502 accounting students — preserving authentic journal and ledger tables, pause/resume timers, and server-side marking."
+summary: "How we built DelegateIT Practice — preserving authentic multi-column assessment layouts, pause/resume timers, and server-side marking."
 category: "Product Engineering"
 draft: false
 ---
 
-Most online study tools for accounting reduce everything to multiple-choice quizzes. That is quick to build, but it does not prepare students for a real UNISA FAC1502 paper where marks depend on structuring journals, ledgers, reconciliations, and financial statements accurately under time pressure.
+Most online study tools reduce every subject to multiple-choice quizzes. That is quick to build, but it does not prepare students for real examinations where marks depend on structuring multi-step tables, calculations, and written responses under time pressure.
 
-We built [DelegateIT Practice](https://practice.delegateit.live) to mirror the actual exam mechanics while keeping the interface calm and fast on mobile and desktop.
+We built [DelegateIT Practice](https://practice.delegateit.live) to mirror authentic assessment mechanics across subjects and institutions while keeping the interface fast on mobile and desktop.
 
 ## Keeping solutions off the client
 
@@ -16,24 +16,22 @@ A common pitfall in browser-based practice apps is shipping the answer key insid
 
 In DelegateIT Practice, the question bank is divided cleanly:
 
-- **Public definitions** describe the scenario, table structure, and dropdown options without any answers or worked explanations.
+- **Public definitions** describe the scenario, table structure, and options without any answers or worked explanations.
 - **Server-only grading** runs inside Vercel serverless functions (`api/practice.mjs`) that read the private server bank, mark submitted fields, and persist attempt state in Supabase.
 - **Guest preview** serves only the starter questions through a dedicated preview endpoint, returning `404` for any direct request to raw bank files.
 
-## Designing for real accounting layouts
+## Supporting structured assessment layouts
 
-Instead of forcing every question into one generic form, the simulator supports five distinct response layouts:
+Instead of forcing every question into one generic form, the simulator supports multiple structured response layouts:
 
-1. Subsidiary journals with selectable column headers
-2. General ledger and reconciliation tables with balanced totals
-3. Statement of profit or loss and financial position tables
-4. Asset disposal and realisation schedules
-5. Accounting equation impact tables
+1. Multi-column schedules with selectable headers
+2. Structured ledger and balance tables with calculated totals
+3. Financial and analytical statement layouts
+4. Step-by-step disposal and working schedules
+5. Equation and impact tables
 
-Each numeric input uses tabular numerals (`font-variant-numeric: tabular-nums`) and mobile-friendly `16px` input sizing so students on phones do not get hit by unexpected browser zoom mid-exam.
+Numeric inputs use tabular numerals (`font-variant-numeric: tabular-nums`) and mobile-friendly `16px` sizing so students on phones do not get hit by unexpected browser zoom mid-attempt.
 
 ## Pause, resume, and focused attempts
 
-Real students study in fragments between work and lectures. When a student exits an attempt, the server records the remaining seconds so they can resume later without losing progress. During an active attempt or result review, site navigation and footer clutter are hidden so the screen stays focused on the paper.
-
-What started as a focused tool for FAC1502 now serves as a reusable blueprint for structured, server-marked exam simulators.
+Students often study in fragments between work and lectures. When a student exits an attempt, the server records the remaining seconds so they can resume later without losing progress. During an active attempt or result review, site navigation and footer clutter are hidden so the screen stays focused on the paper.
