@@ -1,13 +1,16 @@
 ---
-title: "Your Article Title Here"
+type: "article"
+title: "Your Post Title Here"
 date: "2026-12-05"
-summary: "A concise one- or two-sentence plain-English summary for the article card and meta description."
+summary: "A concise one- or two-sentence plain-English summary for the feed card and meta description."
 category: "Engineering"
+coverImage: ""
+externalUrl: ""
+externalLabel: ""
 draft: true
 ---
 
-Write your article in standard Markdown here.
+Write your post in standard Markdown here.
 
-## Section heading
-
-Keep paragraphs clear, direct, and grounded in real implementation details.
+- Use `type: "update"` for short 1–3 sentence social dispatches that render inline in the feed.
+- Use `type: "article"` for long-form technical essays that open on `/writing/<slug>`.

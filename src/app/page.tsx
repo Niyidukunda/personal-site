@@ -7,10 +7,10 @@ import {
   CloudPipelineDiagram,
   ComplianceArchitectureDiagram,
 } from "@/components/visuals/ArchitectureDiagrams";
-import { formatArticleDate, getAllArticles } from "@/lib/writing";
+import { formatArticleDate, getAllFeedItems } from "@/lib/writing";
 
 export default function HomePage() {
-  const latestArticles = getAllArticles().slice(0, 3);
+  const latestArticles = getAllFeedItems().slice(0, 3);
 
   return (
     <div>
@@ -231,19 +231,19 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      {/* Latest Writing */}
+      {/* Latest Writing & Dispatches */}
       <Section contained={false} className="border-b border-[#E5E7EB] bg-white">
         <Container>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl space-y-2.5">
-              <p className="ds-eyebrow">Writing</p>
-              <h2 className="ds-h2">Notes from recent builds.</h2>
+              <p className="ds-eyebrow">Studio Feed</p>
+              <h2 className="ds-h2">Latest dispatches &amp; engineering notes.</h2>
             </div>
             <Link
               href="/writing"
               className="text-sm font-medium text-[#0F766E] underline underline-offset-4 hover:text-[#115E59]"
             >
-              View all writing
+              Open full feed
             </Link>
           </div>
 
@@ -259,12 +259,16 @@ export default function HomePage() {
                     <span className="font-semibold uppercase tracking-[0.08em] text-[#0F766E]">
                       {article.category}
                     </span>
-                    <span>{article.readingTime}</span>
+                    <span>{article.type === "update" ? "Dispatch" : article.readingTime}</span>
                   </div>
                   <h3 className="ds-h3 mt-3 group-hover:text-[#0F766E]">{article.title}</h3>
                   <p className="mt-3 text-sm leading-6 text-[#4B5563]">{article.summary}</p>
                 </div>
-                <p className="mt-6 text-xs text-[#6B7280]">{formatArticleDate(article.date)}</p>
+                <div className="mt-6 flex items-center gap-2 text-xs text-[#6B7280]">
+                  <span className="font-medium text-[#111827]">{article.handle}</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>{formatArticleDate(article.date)}</span>
+                </div>
               </Link>
             ))}
           </div>
