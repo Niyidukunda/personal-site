@@ -70,36 +70,84 @@ export default function HomePage() {
               className="text-[2.25rem] font-light leading-[1.12] tracking-[-0.02em] text-white md:text-[3.25rem]"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Software, systems, and open collaborations.
+              Software for businesses, educators, and growing teams.
             </h1>
             <p className="text-base leading-[1.65] text-white/85">
-              A South African engineering studio building{" "}
+              From client booking and retail platforms to modern learning tools and custom web
+              infrastructure.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Button href="/projects" variant="light">
+                Explore Projects
+              </Button>
+              <Button href="/contact" variant="outline-light">
+                Contact
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* What We Build */}
+      <section className="border-b border-[#E5E7EB] bg-[#F8FAFC] py-12 md:py-16">
+        <Container>
+          <div className="max-w-2xl space-y-2.5">
+            <p className="ds-eyebrow">What We Build</p>
+            <h2 className="ds-h2">Three areas of work.</h2>
+            <p className="ds-body">
+              Del IT+Web builds its own software platforms alongside custom web and cloud systems
+              for clients and partners.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-6">
+              <div className="space-y-2">
+                <h3 className="ds-h3">Business &amp; Client Systems</h3>
+                <p className="text-sm leading-6 text-[#4B5563]">
+                  Websites, online booking, digital intake, and retail workflows built for private
+                  practices and independent brands.
+                </p>
+              </div>
               <a
                 href="https://delegateit.live"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-white underline decoration-[#5EEAD4]/70 underline-offset-4 hover:decoration-[#5EEAD4]"
+                className="mt-5 inline-flex text-sm font-medium text-[#0F766E] hover:underline"
               >
-                delegateiT
+                Explore delegateiT &rarr;
               </a>
-              ,{" "}
-              <a
-                href="https://practice.delegateit.live"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-white underline decoration-[#5EEAD4]/70 underline-offset-4 hover:decoration-[#5EEAD4]"
+            </div>
+
+            <div className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-6">
+              <div className="space-y-2">
+                <h3 className="ds-h3">Learning &amp; Assessment</h3>
+                <p className="text-sm leading-6 text-[#4B5563]">
+                  Timed online exam simulators for students and configurable AI-assisted grading
+                  platforms for educators.
+                </p>
+              </div>
+              <Link
+                href="/projects#delegateit-practice"
+                className="mt-5 inline-flex text-sm font-medium text-[#0F766E] hover:underline"
               >
-                GradeLoom Prep
-              </a>
-              , and custom web infrastructure.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Button href="/projects" variant="light">
-                Explore projects
-              </Button>
-              <Button href="/contact" variant="outline-light">
-                Collaborate
-              </Button>
+                View GradeLoom &amp; Prep &rarr;
+              </Link>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-6">
+              <div className="space-y-2">
+                <h3 className="ds-h3">Custom Software &amp; Infrastructure</h3>
+                <p className="text-sm leading-6 text-[#4B5563]">
+                  Full-stack web applications, backend APIs, and repeatable cloud deployments built
+                  with founders and teams.
+                </p>
+              </div>
+              <Link
+                href="/contact"
+                className="mt-5 inline-flex text-sm font-medium text-[#0F766E] hover:underline"
+              >
+                Discuss a project &rarr;
+              </Link>
             </div>
           </div>
         </Container>
