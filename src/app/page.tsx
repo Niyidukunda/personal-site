@@ -2,25 +2,26 @@ import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
+import WorkShowcase from "@/components/home/WorkShowcase";
 import { formatArticleDate, getAllFeedItems } from "@/lib/writing";
 
 const selectedProjects = [
   {
-    name: "delegateiT",
+    name: "Client Booking & Intake Platform",
     tag: "B2B Systems",
     summary: "Online booking, digital intake, and checkout workflows for private practices and retail brands.",
     href: "https://delegateit.live",
     external: true,
   },
   {
-    name: "GradeLoom Prep",
+    name: "Online Exam & Assessment Simulator",
     tag: "EdTech",
     summary: "Timed online exam simulator with structured response tables and server-side marking.",
     href: "https://practice.delegateit.live",
     external: true,
   },
   {
-    name: "GradeLoom",
+    name: "AI-Assisted Rubric Grading Platform",
     tag: "AI & EdTech",
     summary: "Configurable AI-assisted grading platform with multi-format document extraction and educator review.",
     href: "/projects#gradeloom",
@@ -73,8 +74,8 @@ export default function HomePage() {
               Software for businesses, educators, and growing teams.
             </h1>
             <p className="text-base leading-[1.65] text-white/85">
-              From client booking and retail platforms to modern learning tools and custom web
-              infrastructure.
+              From client booking and WooCommerce online stores to modern learning tools and custom
+              web systems.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <Button href="/projects" variant="light">
@@ -93,62 +94,14 @@ export default function HomePage() {
         <Container>
           <div className="max-w-2xl space-y-2.5">
             <p className="ds-eyebrow">What We Build</p>
-            <h2 className="ds-h2">Three areas of work.</h2>
+            <h2 className="ds-h2">Practical systems in use.</h2>
             <p className="ds-body">
-              Del IT+Web builds its own software platforms alongside custom web and cloud systems
-              for clients and partners.
+              We build booking platforms and WooCommerce storefronts for businesses, assessment and
+              grading tools for education, and custom web applications for growing teams.
             </p>
           </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <div className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-6">
-              <div className="space-y-2">
-                <h3 className="ds-h3">Business &amp; Client Systems</h3>
-                <p className="text-sm leading-6 text-[#4B5563]">
-                  Websites, online booking, digital intake, and retail workflows built for private
-                  practices and independent brands.
-                </p>
-              </div>
-              <a
-                href="https://delegateit.live"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex text-sm font-medium text-[#0F766E] hover:underline"
-              >
-                Explore delegateiT &rarr;
-              </a>
-            </div>
-
-            <div className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-6">
-              <div className="space-y-2">
-                <h3 className="ds-h3">Learning &amp; Assessment</h3>
-                <p className="text-sm leading-6 text-[#4B5563]">
-                  Timed online exam simulators for students and configurable AI-assisted grading
-                  platforms for educators.
-                </p>
-              </div>
-              <Link
-                href="/projects#delegateit-practice"
-                className="mt-5 inline-flex text-sm font-medium text-[#0F766E] hover:underline"
-              >
-                View GradeLoom &amp; Prep &rarr;
-              </Link>
-            </div>
-
-            <div className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-6">
-              <div className="space-y-2">
-                <h3 className="ds-h3">Custom Software &amp; Infrastructure</h3>
-                <p className="text-sm leading-6 text-[#4B5563]">
-                  Full-stack web applications, backend APIs, and repeatable cloud deployments built
-                  with founders and teams.
-                </p>
-              </div>
-              <Link
-                href="/contact"
-                className="mt-5 inline-flex text-sm font-medium text-[#0F766E] hover:underline"
-              >
-                Discuss a project &rarr;
-              </Link>
-            </div>
+          <div className="mt-8">
+            <WorkShowcase />
           </div>
         </Container>
       </section>
@@ -261,7 +214,7 @@ export default function HomePage() {
             </div>
             <div className="shrink-0">
               <Button href="https://delegateit.live" variant="secondary">
-                Client systems &rarr; delegateit.live
+                Booking &amp; retail systems &rarr;
               </Button>
             </div>
           </div>

@@ -26,28 +26,9 @@ export default function AboutPage() {
               <p className="ds-eyebrow">About</p>
               <h1 className="ds-h1">Del IT+Web</h1>
               <p className="ds-body">
-                A South African software and systems studio building{" "}
-                <a
-                  href="https://delegateit.live"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-[#0F766E] underline underline-offset-4"
-                >
-                  delegateiT
-                </a>
-                ,{" "}
-                <a
-                  href="https://practice.delegateit.live"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-[#0F766E] underline underline-offset-4"
-                >
-                  GradeLoom Prep
-                </a>
-                , and custom web infrastructure.
-              </p>
-              <p className="ds-muted">
-                Registered company: DEL IT AND WEB (Pty) Ltd &middot; Reg. 2024/221522/07
+                A South African software and systems studio building client booking platforms,
+                WooCommerce online stores, assessment and grading tools, and custom web
+                applications.
               </p>
             </div>
 
