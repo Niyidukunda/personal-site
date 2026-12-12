@@ -35,13 +35,6 @@ const selectedProjects = [
     href: "/projects#compliance",
     external: false,
   },
-  {
-    name: "Cloud & CI/CD Foundation",
-    tag: "Infrastructure",
-    summary: "Repeatable Docker Compose, Nginx, and GitHub Actions deployment pipelines.",
-    href: "/projects#cloud",
-    external: false,
-  },
 ] as const;
 
 export default function HomePage() {

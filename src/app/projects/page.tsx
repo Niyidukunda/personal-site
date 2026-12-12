@@ -3,9 +3,7 @@ import Image from "next/image";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import {
-  CloudPipelineDiagram,
   ComplianceArchitectureDiagram,
-  GradeLoomArchitectureDiagram,
   LmsArchitectureDiagram,
 } from "@/components/visuals/ArchitectureDiagrams";
 
@@ -46,12 +44,13 @@ const ventures = [
 const engineeringProjects = [
   {
     id: "gradeloom",
-    eyebrow: "AI & EdTech · In Development",
-    title: "GradeLoom",
+    eyebrow: "AI & EdTech · For Educators",
+    title: "GradeLoom Class",
     summary:
       "A data-driven AI grading platform where rubrics, topics, and scoring weights live as configurable data — combining multi-format document extraction (PDF, DOCX, PPTX, batch ZIP) with schema-validated scoring and human-in-the-loop educator review.",
     stack: ["Next.js 16", "Prisma 7", "PostgreSQL", "OpenAI", "Zod", "TypeScript"],
-    diagram: "gradeloom" as const,
+    image: "/images/projects/gradeloom-class.jpg",
+    alt: "GradeLoom Class educator rubric grading workspace",
   },
   {
     id: "compliance",
@@ -61,15 +60,6 @@ const engineeringProjects = [
       "Separated Next.js intake, NestJS workflow APIs, and FastAPI scoring behind Keycloak OIDC and Dockerized AWS deployments.",
     stack: ["Next.js", "NestJS", "FastAPI", "Keycloak", "PostgreSQL", "AWS"],
     diagram: "compliance" as const,
-  },
-  {
-    id: "cloud",
-    eyebrow: "Infrastructure & CI/CD",
-    title: "Cloud & Deployment Automation",
-    summary:
-      "Standardized Docker Compose orchestration, Nginx reverse proxying, and GitHub Actions pipelines with scoped secrets.",
-    stack: ["Docker Compose", "GitHub Actions", "Nginx", "AWS EC2", "Vercel"],
-    diagram: "cloud" as const,
   },
   {
     id: "lms",
@@ -125,6 +115,19 @@ export default function ProjectsPage() {
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="object-cover object-top"
                   />
+                  {venture.id === "delegateit" ? (
+                    <div className="absolute bottom-3 right-3 w-36 overflow-hidden rounded-lg border border-[#E5E7EB] bg-white p-1 shadow-md sm:w-44">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded">
+                        <Image
+                          src="/images/projects/delegateit-payment.jpg"
+                          alt="Contactless card payment checkout"
+                          fill
+                          sizes="180px"
+                          className="object-cover object-center"
+                        />
+                      </div>
+                    </div>
+                  ) : null}
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-6 md:p-7">
                   <div>
@@ -163,19 +166,9 @@ export default function ProjectsPage() {
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
                   <div className="lg:col-span-6">
                     <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F8FAFC]">
-                      {"diagram" in project && project.diagram === "gradeloom" ? (
-                        <div className="aspect-[16/10] w-full">
-                          <GradeLoomArchitectureDiagram />
-                        </div>
-                      ) : null}
                       {"diagram" in project && project.diagram === "compliance" ? (
                         <div className="aspect-[16/10] w-full">
                           <ComplianceArchitectureDiagram />
-                        </div>
-                      ) : null}
-                      {"diagram" in project && project.diagram === "cloud" ? (
-                        <div className="aspect-[16/10] w-full">
-                          <CloudPipelineDiagram />
                         </div>
                       ) : null}
                       {"diagram" in project && project.diagram === "lms" ? (

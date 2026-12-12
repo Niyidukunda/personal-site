@@ -32,27 +32,36 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="space-y-2.5">
-            <h2 className="ds-eyebrow">Platforms</h2>
-            <ul className="space-y-2 text-sm text-[#4B5563]">
+          <div className="space-y-3">
+            <h2 className="ds-eyebrow">Our Platforms</h2>
+            <p className="text-xs leading-5 text-[#6B7280]">
+              Visit our dedicated platforms built for specific workflows:
+            </p>
+            <ul className="space-y-3 text-sm text-[#4B5563]">
               <li>
+                <span className="block text-xs text-[#6B7280]">
+                  For client booking, digital intake &amp; checkout:
+                </span>
                 <a
                   href="https://delegateit.live"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-[#0F766E] hover:underline"
+                  className="font-medium text-[#111827] transition-colors hover:text-[#0F766E] hover:underline"
                 >
-                  delegateiT &mdash; Client &amp; Retail Systems
+                  delegateiT &rarr;
                 </a>
               </li>
               <li>
+                <span className="block text-xs text-[#6B7280]">
+                  For UNISA &amp; online MCQ-style exam prep:
+                </span>
                 <a
                   href="https://practice.delegateit.live/?view=signin"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-[#0F766E] hover:underline"
+                  className="font-medium text-[#111827] transition-colors hover:text-[#0F766E] hover:underline"
                 >
-                  GradeLoom Prep &mdash; Exam Simulator
+                  GradeLoom Prep &rarr;
                 </a>
               </li>
             </ul>

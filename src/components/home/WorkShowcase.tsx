@@ -3,28 +3,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { GradeLoomArchitectureDiagram } from "@/components/visuals/ArchitectureDiagrams";
 
-type ShowcaseItem =
-  | {
-      id: string;
-      label: string;
-      summary: string;
-      image: string;
-      alt: string;
-      href: string;
-      external: boolean;
-      cta: string;
-    }
-  | {
-      id: string;
-      label: string;
-      summary: string;
-      diagram: "gradeloom";
-      href: string;
-      external: boolean;
-      cta: string;
-    };
+type ShowcaseItem = {
+  id: string;
+  label: string;
+  summary: string;
+  image: string;
+  alt: string;
+  href: string;
+  external: boolean;
+  cta: string;
+};
 
 const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
   {
@@ -43,11 +32,11 @@ const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
     label: "Online Stores & Checkout",
     summary:
       "Custom online stores with secure card and EFT checkout, clean product catalogs, and automated order workflows.",
-    image: "/images/work/velvet-room-site.png",
-    alt: "Custom brand storefront and web build",
-    href: "/projects#velvet-room",
+    image: "/images/projects/delegateit-payment.jpg",
+    alt: "Contactless card payment checkout",
+    href: "/projects#delegateit",
     external: false,
-    cta: "View storefront work",
+    cta: "View checkout & store work",
   },
   {
     id: "exams",
@@ -65,10 +54,11 @@ const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
     label: "AI-Assisted Rubric Grading",
     summary:
       "Multi-format submission extraction (PDF, DOCX, PPTX, ZIP) with configurable rubrics and human-in-the-loop educator review.",
-    diagram: "gradeloom",
+    image: "/images/projects/gradeloom-class.jpg",
+    alt: "GradeLoom Class educator rubric grading workspace",
     href: "/projects#gradeloom",
     external: false,
-    cta: "Inspect grading pipeline",
+    cta: "Explore GradeLoom Class",
   },
 ];
 
@@ -180,20 +170,14 @@ export default function WorkShowcase() {
         </div>
 
         <div className="relative aspect-[16/10] w-full bg-[#F8FAFC]">
-          {"image" in active ? (
-            <Image
-              key={active.id}
-              src={active.image}
-              alt={active.alt}
-              fill
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className="object-cover object-top transition-opacity duration-500"
-            />
-          ) : (
-            <div key={active.id} className="h-full w-full transition-opacity duration-500">
-              <GradeLoomArchitectureDiagram />
-            </div>
-          )}
+          <Image
+            key={active.id}
+            src={active.image}
+            alt={active.alt}
+            fill
+            sizes="(min-width: 1024px) 55vw, 100vw"
+            className="object-cover object-top transition-opacity duration-500"
+          />
         </div>
       </div>
     </div>
