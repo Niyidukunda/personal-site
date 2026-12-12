@@ -129,7 +129,7 @@ export default function BiographyPage() {
               </p>
               <p className="ds-body">
                 Projects in learning technology and business systems have strengthened my interest
-                in connecting development with operations. DelegateIT Practice is one example: an
+                in connecting development with operations. GradeLoom Prep is one example: an
                 online exam simulator designed to help students practise for assessments in a
                 structured online format.
               </p>

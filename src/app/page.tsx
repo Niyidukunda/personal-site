@@ -13,7 +13,7 @@ const selectedProjects = [
     external: true,
   },
   {
-    name: "DelegateIT Practice",
+    name: "GradeLoom Prep",
     tag: "EdTech",
     summary: "Timed online exam simulator with structured response tables and server-side marking.",
     href: "https://practice.delegateit.live",
@@ -89,7 +89,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="font-medium text-white underline decoration-[#5EEAD4]/70 underline-offset-4 hover:decoration-[#5EEAD4]"
               >
-                DelegateIT Practice
+                GradeLoom Prep
               </a>
               , and custom web infrastructure.
             </p>

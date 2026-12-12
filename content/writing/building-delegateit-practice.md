@@ -1,20 +1,20 @@
 ---
 title: "Building a timed exam simulator with server-side marking"
 date: "2026-12-04"
-summary: "How we built DelegateIT Practice — preserving authentic multi-column assessment layouts, pause/resume timers, and server-side marking."
+summary: "How we built GradeLoom Prep — preserving authentic multi-column assessment layouts, pause/resume timers, and server-side marking."
 category: "Product Engineering"
 draft: false
 ---
 
 Most online study tools reduce every subject to multiple-choice quizzes. That is quick to build, but it does not prepare students for real examinations where marks depend on structuring multi-step tables, calculations, and written responses under time pressure.
 
-We built [DelegateIT Practice](https://practice.delegateit.live) to mirror authentic assessment mechanics across subjects and institutions while keeping the interface fast on mobile and desktop.
+We built [GradeLoom Prep](https://practice.delegateit.live) to mirror authentic assessment mechanics across subjects and institutions while keeping the interface fast on mobile and desktop.
 
 ## Keeping solutions off the client
 
 A common pitfall in browser-based practice apps is shipping the answer key inside the frontend bundle. Anyone opening DevTools can inspect the network response or JavaScript source and read every solution.
 
-In DelegateIT Practice, the question bank is divided cleanly:
+In GradeLoom Prep, the question bank is divided cleanly:
 
 - **Public definitions** describe the scenario, table structure, and options without any answers or worked explanations.
 - **Server-only grading** runs inside Vercel serverless functions (`api/practice.mjs`) that read the private server bank, mark submitted fields, and persist attempt state in Supabase.

@@ -32,14 +32,14 @@ const ventures = [
   {
     id: "delegateit-practice",
     eyebrow: "EdTech Platform",
-    title: "DelegateIT Practice",
+    title: "GradeLoom Prep",
     summary:
       "An online exam and assessment simulator built for structured, timed practice across growing subjects and institutions — with server-side marking, pause/resume timing, and instant worked feedback.",
     image: "/images/projects/delegateit-practice.png",
-    alt: "DelegateIT Practice online exam simulator interface",
+    alt: "GradeLoom Prep online exam simulator interface",
     stack: ["JavaScript", "Vercel Functions", "Supabase", "Payfast + EFT"],
     href: "https://practice.delegateit.live",
-    cta: "Open DelegateIT Practice",
+    cta: "Open GradeLoom Prep",
   },
 ] as const;
 

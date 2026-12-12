@@ -75,7 +75,7 @@ export default function WritingPage() {
                       rel="noopener noreferrer"
                       className="font-medium text-[#111827] hover:text-[#0F766E] hover:underline"
                     >
-                      DelegateIT Practice &rarr;
+                      GradeLoom Prep &rarr;
                     </a>
                     <p className="text-xs text-[#6B7280]">Online exam &amp; assessment simulator</p>
                   </li>

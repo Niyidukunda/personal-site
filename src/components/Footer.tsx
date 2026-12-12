@@ -52,7 +52,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-[#0F766E] hover:underline"
                 >
-                  DelegateIT Practice &mdash; Exam Simulator
+                  GradeLoom Prep &mdash; Exam Simulator
                 </a>
               </li>
             </ul>

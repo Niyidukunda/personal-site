@@ -42,7 +42,7 @@ export default function AboutPage() {
                   rel="noopener noreferrer"
                   className="font-medium text-[#0F766E] underline underline-offset-4"
                 >
-                  DelegateIT Practice
+                  GradeLoom Prep
                 </a>
                 , and custom web infrastructure.
               </p>

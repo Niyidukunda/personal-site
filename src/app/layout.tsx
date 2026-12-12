@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Del IT+Web",
   },
   description:
-    "Del IT+Web is a South African software and systems studio building focused products like delegateiT and DelegateIT Practice, publishing engineering notes, and collaborating on new builds.",
+    "Del IT+Web is a South African software and systems studio building focused products like delegateiT and GradeLoom Prep, publishing engineering notes, and collaborating on new builds.",
   alternates: {
     canonical: "/",
   },
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     siteName: "Del IT+Web",
     title: "Del IT+Web | Software studio, engineering notes & open collaborations",
     description:
-      "Software projects, engineering notes, and focused collaborations from Del IT+Web — home of delegateiT and DelegateIT Practice.",
+      "Software projects, engineering notes, and focused collaborations from Del IT+Web — home of delegateiT and GradeLoom Prep.",
   },
   twitter: {
     card: "summary_large_image",

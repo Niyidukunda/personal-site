@@ -1,6 +1,6 @@
 ---
 type: "update"
-title: "DelegateIT Practice is live at practice.delegateit.live"
+title: "GradeLoom Prep is live at practice.delegateit.live"
 date: "2026-12-05"
 summary: "Connected custom HTTPS DNS and Vercel production routing for our online exam simulator."
 category: "Shipping"
