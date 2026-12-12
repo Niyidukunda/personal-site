@@ -35,15 +35,15 @@ export default function Header() {
             aria-label="Del IT+Web home"
           >
             <Image
-              src="/images/icononly.png"
-              alt="Del IT+Web"
-              width={80}
-              height={64}
-              className="h-7 w-auto"
+              src="/images/icononly-teal.png"
+              alt="del IT & Web"
+              width={920}
+              height={1102}
+              className="h-8 w-auto"
               priority
             />
-            <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#111827]">
-              Del IT+Web
+            <span className="text-[17px] font-semibold tracking-[-0.025em] text-[#111827]">
+              del IT <span className="font-medium text-[#0F766E]">&amp;</span> Web
             </span>
           </Link>
 

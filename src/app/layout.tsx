@@ -47,9 +47,9 @@ export const metadata: Metadata = {
       "Software projects, engineering notes, and focused collaborations from Del IT+Web.",
   },
   icons: {
-    icon: "/images/icononly.png",
-    shortcut: "/images/icononly.png",
-    apple: "/images/icononly.png",
+    icon: "/images/icononly-teal.png",
+    shortcut: "/images/icononly-teal.png",
+    apple: "/images/icononly-teal.png",
   },
 };
 
