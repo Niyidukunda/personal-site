@@ -116,13 +116,13 @@ export default function ProjectsPage() {
                     className="object-cover object-top"
                   />
                   {venture.id === "delegateit" ? (
-                    <div className="absolute bottom-3 right-3 w-36 overflow-hidden rounded-lg border border-[#E5E7EB] bg-white p-1 shadow-md sm:w-44">
+                    <div className="absolute bottom-3 right-3 w-28 overflow-hidden rounded-lg border border-[#E5E7EB] bg-white p-1 shadow-md sm:w-36">
                       <div className="relative aspect-[16/10] w-full overflow-hidden rounded">
                         <Image
                           src="/images/projects/delegateit-payment.jpg"
                           alt="Contactless card payment checkout"
                           fill
-                          sizes="180px"
+                          sizes="150px"
                           className="object-cover object-center"
                         />
                       </div>
@@ -165,7 +165,12 @@ export default function ProjectsPage() {
               <article id={project.id} key={project.id} className="scroll-mt-24 py-10 md:py-12">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
                   <div className="lg:col-span-6">
-                    <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F8FAFC]">
+                    <div
+                      className={[
+                        "overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F8FAFC]",
+                        project.id === "lms" ? "mx-auto max-w-[72%]" : "",
+                      ].join(" ")}
+                    >
                       {"diagram" in project && project.diagram === "compliance" ? (
                         <div className="aspect-[16/10] w-full">
                           <ComplianceArchitectureDiagram />
