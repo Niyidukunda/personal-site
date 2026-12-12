@@ -47,7 +47,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://practice.delegateit.live"
+                  href="https://practice.delegateit.live/?view=signin"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-[#0F766E] hover:underline"

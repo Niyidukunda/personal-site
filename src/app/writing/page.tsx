@@ -70,14 +70,14 @@ export default function WritingPage() {
                   </li>
                   <li className="border-t border-[#E5E7EB] pt-2.5">
                     <a
-                      href="https://practice.delegateit.live"
+                      href="https://practice.delegateit.live/?view=signin"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-medium text-[#111827] hover:text-[#0F766E] hover:underline"
                     >
                       GradeLoom Prep &rarr;
                     </a>
-                    <p className="text-xs text-[#6B7280]">Online exam &amp; assessment simulator</p>
+                    <p className="text-xs text-[#6B7280]">UNISA &amp; online MCQ exam simulator</p>
                   </li>
                 </ul>
               </div>

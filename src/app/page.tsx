@@ -16,8 +16,9 @@ const selectedProjects = [
   {
     name: "Online Exam & Assessment Simulator",
     tag: "EdTech",
-    summary: "Timed online exam simulator with structured response tables and server-side marking.",
-    href: "https://practice.delegateit.live",
+    summary:
+      "Timed exam simulator especially useful for UNISA and online MCQ-style exam prep, with multi-subject selection and server-side marking.",
+    href: "https://practice.delegateit.live/?view=signin",
     external: true,
   },
   {

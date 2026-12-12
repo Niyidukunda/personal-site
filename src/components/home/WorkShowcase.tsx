@@ -53,12 +53,12 @@ const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
     id: "exams",
     label: "Timed Exam Simulator",
     summary:
-      "Structured online assessment tool with multi-column response tables, pause/resume timers, and server-side marking.",
+      "Timed online exam simulator especially useful for UNISA and online MCQ-style exam prep — choose your subject, practise under real time limits, and get instant server-side marking.",
     image: "/images/projects/delegateit-practice.png",
     alt: "Timed online exam simulator interface",
-    href: "https://practice.delegateit.live",
+    href: "https://practice.delegateit.live/?view=signin",
     external: true,
-    cta: "Try the simulator",
+    cta: "Open exam dashboard",
   },
   {
     id: "grading",

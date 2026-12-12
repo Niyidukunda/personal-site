@@ -34,12 +34,12 @@ const ventures = [
     eyebrow: "EdTech Platform",
     title: "GradeLoom Prep",
     summary:
-      "An online exam and assessment simulator built for structured, timed practice across growing subjects and institutions — with server-side marking, pause/resume timing, and instant worked feedback.",
+      "An online exam and assessment simulator especially useful for UNISA and online MCQ-style exam preparation — letting students choose their subject, practise with structured layouts and pause/resume timers, and receive instant server-side marking.",
     image: "/images/projects/delegateit-practice.png",
     alt: "GradeLoom Prep online exam simulator interface",
     stack: ["JavaScript", "Vercel Functions", "Supabase", "Payfast + EFT"],
-    href: "https://practice.delegateit.live",
-    cta: "Open GradeLoom Prep",
+    href: "https://practice.delegateit.live/?view=signin",
+    cta: "Open GradeLoom Prep Dashboard",
   },
 ] as const;
 
