@@ -4,7 +4,6 @@ import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import {
   ComplianceArchitectureDiagram,
-  LmsArchitectureDiagram,
 } from "@/components/visuals/ArchitectureDiagrams";
 
 export const metadata: Metadata = {
@@ -68,7 +67,8 @@ const engineeringProjects = [
     summary:
       "Structured WordPress and Tutor LMS build mapping multi-phase coding and robotics curricula to role-based student and instructor workflows.",
     stack: ["WordPress", "Tutor LMS", "Role Workflows"],
-    diagram: "lms" as const,
+    image: "/images/projects/coding-robotics.jpg",
+    alt: "South African coding and robotics desk with micro:bit, Arduino, and robot kit",
   },
   {
     id: "website",
@@ -169,11 +169,6 @@ export default function ProjectsPage() {
                       {"diagram" in project && project.diagram === "compliance" ? (
                         <div className="aspect-[16/10] w-full">
                           <ComplianceArchitectureDiagram />
-                        </div>
-                      ) : null}
-                      {"diagram" in project && project.diagram === "lms" ? (
-                        <div className="aspect-[16/10] w-full">
-                          <LmsArchitectureDiagram />
                         </div>
                       ) : null}
                       {"image" in project && project.image ? (
