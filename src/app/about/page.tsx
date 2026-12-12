@@ -27,7 +27,7 @@ export default function AboutPage() {
               <h1 className="ds-h1">Del IT+Web</h1>
               <p className="ds-body">
                 A South African software and systems studio building client booking platforms,
-                WooCommerce online stores, assessment and grading tools, and custom web
+                online stores with secure checkout, assessment and grading tools, and custom web
                 applications.
               </p>
             </div>

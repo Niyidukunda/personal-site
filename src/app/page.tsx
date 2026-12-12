@@ -74,8 +74,8 @@ export default function HomePage() {
               Software for businesses, educators, and growing teams.
             </h1>
             <p className="text-base leading-[1.65] text-white/85">
-              From client booking and WooCommerce online stores to modern learning tools and custom
-              web systems.
+              From client booking and online stores with secure checkout to modern learning tools
+              and custom web systems.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <Button href="/projects" variant="light">
@@ -96,8 +96,9 @@ export default function HomePage() {
             <p className="ds-eyebrow">What We Build</p>
             <h2 className="ds-h2">Practical systems in use.</h2>
             <p className="ds-body">
-              We build booking platforms and WooCommerce storefronts for businesses, assessment and
-              grading tools for education, and custom web applications for growing teams.
+              We build booking platforms and online stores with built-in checkout for businesses,
+              assessment and grading tools for education, and custom web applications for growing
+              teams.
             </p>
           </div>
           <div className="mt-8">

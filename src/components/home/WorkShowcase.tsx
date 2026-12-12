@@ -40,9 +40,9 @@ const SHOWCASE_ITEMS: readonly ShowcaseItem[] = [
   },
   {
     id: "woocommerce",
-    label: "WooCommerce & Online Stores",
+    label: "Online Stores & Checkout",
     summary:
-      "Custom WooCommerce storefronts with South African payment gateways, clean catalogs, and automated order workflows.",
+      "Custom online stores with secure card and EFT checkout, clean product catalogs, and automated order workflows.",
     image: "/images/work/velvet-room-site.png",
     alt: "Custom brand storefront and web build",
     href: "/projects#velvet-room",
