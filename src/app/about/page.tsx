@@ -54,8 +54,7 @@ export default function AboutPage() {
               <h2 className="ds-h2">Fidele Niyidukunda</h2>
               <p className="ds-body">
                 Del IT+Web is led by Fidele Niyidukunda, whose work spans electronic engineering
-                coursework, IT infrastructure, networking, and full-stack software development with
-                Next.js, TypeScript, Node.js, PostgreSQL, and Docker.
+                coursework, IT infrastructure, networking, and full-stack software development.
               </p>
               <p className="ds-body">
                 Experience in teaching and technical facilitation shapes how the studio works: keep
